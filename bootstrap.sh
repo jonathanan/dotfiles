@@ -57,7 +57,7 @@ fi
 
 if command -v nvim >/dev/null 2>&1 || command -v vim >/dev/null 2>&1; then
   message "Installing editor plugins"
-  "$DOTFILES/link/vim/install.sh" || message "Editor plugin install reported errors. Check with :PlugStatus."
+  "$DOTFILES/lib/vim-plugins.sh" || message "Editor plugin install reported errors. Check with :PlugStatus."
 fi
 
 message "Syncing agent instructions"
