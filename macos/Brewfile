@@ -14,6 +14,7 @@ brew "neovim"
 brew "tmux"
 brew "fpp"     # tmux-fpp
 brew "urlview" # tmux-urlview
+brew "skillshare" # herdr-app skillshare mod; it finds only /opt/homebrew/bin or ~/.local/bin, not mise shims
 
 cask "wezterm"
 cask "font-hack-nerd-font"
