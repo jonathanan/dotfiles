@@ -276,10 +276,6 @@ augroup END
 map <leader>nt :NERDTreeToggle<CR>
 let NERDTreeShowHidden=1   " Show hidden files, toggle with I
 
-"Auto open NERDTree if vim starts up with no files specified
-"autocmd StdinReadPre * let s:std_in=1
-"autocmd VimEnter * if argc() == 0 && !exists("s:std_in") | NERDTree | endif
-
 "Close vim if NERDTree is only window left open
 autocmd bufenter * if (winnr("$") == 1 && exists("b:NERDTree") && b:NERDTree.isTabTree()) | q | endif
 " }}}
@@ -288,10 +284,6 @@ autocmd bufenter * if (winnr("$") == 1 && exists("b:NERDTree") && b:NERDTree.isT
 " map = for comment toggling
 map <silent> = <leader>c<space>
 let g:NERDDefaultAlign = 'left'
-" }}}
-
-" vim-gitgutter {{{
-"map <F5> :GitGutterToggle<CR>
 " }}}
 
 " fzf.vim {{{

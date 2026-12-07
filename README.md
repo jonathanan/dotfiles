@@ -45,7 +45,7 @@ reruns it in the background when a skill is added or removed, or herdr or hc cha
 ```
 AGENTS.md       Notes for agents that edit this repo
 agents/         Shared agent instructions for all projects (AGENTS.md)
-bin/            Scripts on PATH (agents-sync, cheat-pager, claude-statusline, herdr-app-sync, herdr-config-sync, sync-forks)
+bin/            Scripts on PATH (agents-sync, cheat-pager, claude-statusline, herdr-app-sync, herdr-config-sync)
 cheat/          Cheatsheets. View with `cheat <name>`, list with `cheat -l`
 git/            Shared git config and global gitignore
 herdr/          Shared herdr TUI config (see herdr-config-sync)

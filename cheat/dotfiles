@@ -15,7 +15,6 @@ On PATH (zsh/zshenv adds $DOTFILES/bin).
   herdr-config-sync          Write ~/.config/herdr/config.toml and reload the herdr server
   cheat-pager                Color cheat sheets (the cheat pager). NO_COLOR turns it off
   claude-statusline          Claude Code status line (model, context %)
-  sync-forks                 Rebase my forks on upstream
 
 CHEATSHEETS
   cheat <name>               Show a sheet (sheets live in cheat/ in this repo)

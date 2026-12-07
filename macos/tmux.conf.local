@@ -21,13 +21,9 @@ tmux_conf_theme_24b_colour=true
 # status line style
 tmux_conf_theme_status_fg='#D7D0C7'
 tmux_conf_theme_status_bg='terminal'
-#tmux_conf_theme_status_right='CPU: #{cpu_fg_color}#{cpu_percentage} , MEM: #{ram_fg_color}#{ram_percentage} , LoadAvg: #{loadavg} #{prefix}#{pairing}#{synchronized} #{?battery_status, #{battery_status},}#{?battery_bar, #{battery_bar},}#{?battery_percentage, #{battery_percentage},} , %R , %d %b | #{username}#{root} | #{hostname} '
 
 set-option -g status-position top
 # -- plugins -------------------------------------------------------------------
-
-# tmux-continuum
-#set -g @continuum-restore 'on' # auto-restore last saved env
 
 # tmux-copycat
 unbind-key Escape # this bind breaks the plugin, use 'q' or 'Enter' to cancel instead
@@ -35,22 +31,12 @@ unbind-key Escape # this bind breaks the plugin, use 'q' or 'Enter' to cancel in
 # tmux-fpp
 set -g @fpp-key 'F' # parse screen for filepaths and perform actions on it
 
-# tmux-resurrect
-set -g @resurrect-save 'S'
-set -g @resurrect-restore 'R'
-set -g @resurrect-capture-pane-contents 'on'
-set -g @resurrect-strategy-vim 'session'
-set -g @resurrect-processes 'ssh "git log"'
-
 # tmux plugin manager: github.com/tmux-plugins/tpm
 set -g @tpm_plugins '          \
    tmux-plugins/tpm            \
-   #tmux-plugins/tmux-continuum \
    tmux-plugins/tmux-copycat   \
-   #tmux-plugins/tmux-cpu       \
    tmux-plugins/tmux-fpp       \
    tmux-plugins/tmux-open      \
-   #tmux-plugins/tmux-resurrect \
    tmux-plugins/tmux-urlview   \
    tmux-plugins/tmux-yank      \
 '

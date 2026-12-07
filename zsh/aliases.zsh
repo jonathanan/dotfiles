@@ -32,10 +32,6 @@ if (( $+commands[tmux] )); then
   alias tksa='tmux kill-server'
 fi
 
-# Docker
-alias d='docker'
-alias docker-remove-exited-containers='docker rm $(docker ps -a -f status=exited -q)'
-
 # Bat: also copy to the clipboard with -p/--plain on macOS
 if [[ "$OSTYPE" == darwin* ]] && (( $+commands[bat] )); then
   bat_copy_to_clipboard() {
