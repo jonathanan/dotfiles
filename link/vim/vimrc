@@ -355,6 +355,13 @@ endif
 nmap <leader>md <Plug>MarkdownPreviewToggle
 " }}}
 
+" herdr-nvim {{{
+" Usage <leader>a prefix, or :Herdr
+if has('nvim') && !has('mac')
+    lua pcall(function() require("herdr-nvim").setup({}) end)
+endif
+" }}}
+
 " }}}-------------------------------------------------------------------------
 "   Backup, Swap, and Undo file locations                                 {{{
 " ----------------------------------------------------------------------------

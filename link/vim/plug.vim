@@ -32,4 +32,8 @@ Plug 'iamcco/markdown-preview.nvim', { 'do': { -> mkdp#util#install() } } " Prev
 Plug 'tpope/vim-surround'                                        " Quoting/parenthesizing made simple
 Plug 'tpope/vim-repeat'                                          " Remap . in way that plugins can tap into
 Plug 'ryanoasis/vim-devicons'                                    " File type icons
+" On the Mac, Herdr.app's herdr-nvim mod runs its own copy of this plugin
+if has('nvim') && !has('mac')
+  Plug 'ChmaraX/herdr-nvim'                                      " Send code comments to herdr agents
+endif
 call plug#end()
