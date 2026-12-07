@@ -47,6 +47,7 @@
 - Subject: imperative, verb first, 50 to 75 characters, no trailing period.
 - Body: after a blank line, 1 to 4 lines on why: the problem or requirement and any non-obvious constraint. Do not list the edits.
 - One logical change per commit.
+- When a new local commit continues the same logical change as an unpushed commit, amend or squash it into that commit. Never rewrite pushed commits.
 - Never add an agent name as a co-author.
 
 ## Maintaining this file
