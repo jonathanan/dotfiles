@@ -52,19 +52,21 @@ if [[ -d $HOME/.kiro ]]; then
   fi
 fi
 
-# Claude Code: CLAUDE.md supports @path imports, so write a stub once.
+# Claude Code: CLAUDE.md supports @path imports. Write a stub, and add imports for local files
+# that appear later (the internal installer can run after the public bootstrap).
+# A CLAUDE.md that does not import the public file is the user's own; leave it alone.
 if [[ -d $HOME/.claude ]]; then
   out="$HOME/.claude/CLAUDE.md"
-  if [[ -e $out ]]; then
-    grep -qF "@$public" "$out" || say ">> Skip: $out exists. Add this line to use the shared file: @$public"
+  if [[ -e $out ]] && ! grep -qxF "@$public" "$out"; then
+    say ">> Skip: $out exists. Add this line to use the shared file: @$public"
   else
-    {
-      echo "@$public"
-      for f in "$local_dir"/*.md; do
-        [[ -e $f ]] && echo "@$f"
-      done
-    } >"$out"
-    say ">> Wrote: $out"
+    [[ -e $out ]] || { echo "@$public" >"$out"; say ">> Wrote: $out"; }
+    for f in "$local_dir"/*.md; do
+      [[ -e $f ]] || continue
+      grep -qxF "@$f" "$out" && continue
+      echo "@$f" >>"$out"
+      say ">> Added import to $out: @$f"
+    done
   fi
 fi
 
