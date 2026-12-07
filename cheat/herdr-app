@@ -37,7 +37,7 @@ REMOTE MACHINES (run on the Mac)
   hc machine add <ssh-host> --name <name>
                                   Add a machine. Offers to copy hc there
   hc machine ls                   Machines and their state
-  hc machine login <name>         Reconnect now (run mwinit first if auth expired)
+  hc machine login <name>         Reconnect now (refresh SSH auth first if it expired)
   hc machine update <name>        Push a newer hc and restart it. Terminals keep running
   SSH to the machine must print nothing and must not ask for a PTY.
 
