@@ -31,6 +31,7 @@
 - Use Simplified Technical English: short sentences, active voice, simple present tense, one instruction per sentence, one term per concept.
 - Do not use em dashes. Use periods, commas, colons or parentheses.
 - Explain as simply and briefly as possible. Lead with the answer.
+- When there is a real choice, show the tradeoffs.
 - Add a small ASCII diagram when it makes a flow, structure or state change easier to see. Skip it when prose is enough.
 - For review descriptions, follow the review description skill when one is installed.
 
