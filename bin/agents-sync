@@ -3,7 +3,8 @@
 #   Public:  $DOTFILES/agents/AGENTS.md
 #   Local:   ~/.agents-local/*.md (optional, machine or employer specific, not in this repo)
 # Writes ~/.codex/AGENTS.md and ~/.kiro/steering/agents.md.
-# Also refreshes the herdr, hc and herdr-app skills and links Claude Code skills for Codex.
+# Also refreshes the herdr, hc and herdr-app skills and links Claude Code skills for Codex,
+# and turns on prompt vim mode in Claude Code and Codex.
 # --quiet prints nothing. zsh/zshrc runs it that way when skills or herdr change.
 set -euo pipefail
 
@@ -153,6 +154,46 @@ if [[ -d $HOME/.codex && -d $src ]]; then
     [[ -L $link && ! -e $link && $(readlink "$link") == "$src"/* ]] || continue
     rm "$link"; say ">> Removed: $link (skill no longer installed)"
   done
+fi
+
+# Prompt vim mode. Set only when the key is absent, so a machine can opt out.
+# Rewrite in place (cat >) to keep the file's mode and any symlink.
+rewrite() { # <file> <command...>: replace the file with the command's output
+  local file=$1 tmp
+  shift
+  tmp=$(mktemp)
+  if "$@" <"$file" >"$tmp" && [[ -s $tmp ]]; then
+    cat "$tmp" >"$file"
+    rm -f "$tmp"
+  else
+    rm -f "$tmp"
+    return 1
+  fi
+}
+settings="$HOME/.claude/settings.json"
+if [[ -d $HOME/.claude ]]; then
+  [[ -s $settings ]] || echo '{}' >"$settings"
+  if ! command -v jq >/dev/null; then
+    say ">> Skip: Claude Code vim mode (jq not found)"
+  elif jq -e 'has("editorMode")' "$settings" >/dev/null 2>&1; then
+    say ">> Ok: $settings editorMode"
+  elif rewrite "$settings" jq '.editorMode = "vim"'; then
+    say ">> Set: $settings editorMode = vim"
+  else
+    say ">> Skip: $settings is not valid JSON"
+  fi
+fi
+config="$HOME/.codex/config.toml"
+if [[ -d $HOME/.codex ]]; then
+  touch "$config"
+  if grep -qE '^[[:space:]]*vim_mode_default[[:space:]]*=' "$config"; then
+    say ">> Ok: $config tui.vim_mode_default"
+  elif rewrite "$config" awk '
+      { print }
+      /^\[tui\][[:space:]]*$/ && !done { print "vim_mode_default = true"; done = 1 }
+      END { if (!done) { if (NR) print ""; print "[tui]"; print "vim_mode_default = true" } }'; then
+    say ">> Set: $config tui.vim_mode_default = true"
+  fi
 fi
 
 stamp="${XDG_STATE_HOME:-$HOME/.local/state}/agents-sync.stamp"

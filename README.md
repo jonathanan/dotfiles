@@ -39,6 +39,7 @@ the herdr, hc and herdr-app skills (`<tool> --skill`) for Claude Code, kiro and 
 skill into `~/.agents/skills` for Codex. It skips skills that use Claude-only frontmatter or
 tools; override with skill names in `~/.agents-local/codex-skip` or `codex-allow`. `zsh/zshrc`
 reruns it in the background when a skill is added or removed, or herdr or hc changes.
+It also turns on vim mode for the Claude Code and Codex prompts when the setting is absent.
 
 ## Project Structure
 
