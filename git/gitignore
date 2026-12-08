@@ -6,6 +6,8 @@
 *.exe
 *.o
 *.so
+*.pyc
+__pycache__/
 
 # Packages #
 ############
@@ -40,3 +42,7 @@ Thumbs.db
 #######
 .idea/
 *.iml
+
+# Agents #
+##########
+.claude/settings.local.json
