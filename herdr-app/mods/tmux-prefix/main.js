@@ -1,6 +1,6 @@
 import { View, div } from "gpui-kit";
 import { v_flex, h_flex, ScrollHandle } from "gpui-base";
-import { closeOverlay, focused, hc, nextCommand, props, run, theme } from "herdr";
+import { closeOverlay, focused, hc, nextCommand, panes, props, run, theme } from "herdr";
 
 // Edit BINDINGS to make it yours. Only repeatable actions start a timer: the
 // first key after Ctrl+Space can take as long as you like.
@@ -37,6 +37,7 @@ const GROUPS = [
     b("s", "Go to tab or space", "mod.open", { name: "picker" }, false, "Go to tab or space"),
     b("w", "Go to tab or space", "mod.open", { name: "picker" }, false, "Go to tab or space"),
     b("B", "Brazil worktrees", "mod.open", { name: "brazil-worktrees" }),
+    b("i", "Inbox", openInbox),
   ]],
   ["Panes", [
     b("%", "Split right", "pane.split", { direction: "right" }),
@@ -59,6 +60,14 @@ const GROUPS = [
     b("d", "Minimize window", "window.minimize"),
   ]],
 ];
+// Focus the tab's inbox pane, or open one to the right, as /inbox does.
+function openInbox() {
+  const tab = focused()?.tab;
+  const inbox = panes().find((p) => p.tab === tab && p.mod === "inbox");
+  if (inbox) run("pane.focus", { pane: inbox.pane });
+  else run("pane.split", { direction: "right", mod: "inbox" });
+}
+
 const BINDINGS = GROUPS.flatMap(([, rows]) => rows);
 const ARROWS = { left: "←", down: "↓", up: "↑", right: "→" };
 const COLUMNS = [["Tabs", "Spaces"], ["Panes", "Other"]];
@@ -162,7 +171,8 @@ export default class TmuxPrefix extends View {
       return this.dismiss();
     }
     if (!binding.repeat) this.dismiss();
-    run(binding.command, binding.args);
+    if (typeof binding.command === "function") binding.command();
+    else run(binding.command, binding.args);
     if (binding.repeat) {
       this.repeat = true;
       const generation = ++this.generation;
