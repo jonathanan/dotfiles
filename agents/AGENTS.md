@@ -21,8 +21,8 @@
 
 ## Safety
 
-- Never run `git push`, `git push --force`, or create or publish a code review without explicit confirmation.
-- Show the diff or commit and ask before any remote operation. Local commits are OK when requested.
+- Never run `git push` or `git push --force`, or publish a code review, without explicit confirmation. Creating or updating a draft CR (`--no-auto-publish`) needs no confirmation.
+- Show the diff or commit and ask before any remote operation, except a draft CR. Local commits are OK when requested.
 - Ask before hard-to-reverse actions: deletes, sends, deploys, permission changes.
 - A report, diagnosis or recommendation does not authorize a code change. Wait for the request.
 
