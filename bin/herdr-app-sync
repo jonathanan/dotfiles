@@ -20,6 +20,40 @@ back_up() {
   msg "Backed up: $rel  (restore: cp -a '$aside/$rel' '$path')"
 }
 
+# --- Layout blocks ------------------------------------------------------------
+
+# Runs before any mod is copied or fetched: a mod that first appears without a block gets
+# one docked by Herdr, which wraps the layout root and strands root-only keys (titlebar).
+layout="$dst/layouts/my-main.json"
+block_mods="desktop-notifications helper-alerts"
+if [[ -f $layout ]]; then
+  rc=0
+  # shellcheck disable=SC2086
+  python3 -I - "$layout" $block_mods <<'EOF' || rc=$?
+import json, os, sys
+path, mods = sys.argv[1], sys.argv[2:]
+with open(path) as f:
+    root = json.load(f)
+if root.get("type") not in ("row", "column"):
+    print(f"{path}: root is not a row or column", file=sys.stderr)
+    sys.exit(2)
+have = {c.get("content", {}).get("mod") for c in root.get("children", [])}
+added = [m for m in mods if m not in have]
+if not added:
+    sys.exit(1)
+for m in added:
+    root["children"].append({"type": "block", "content": {"mod": m}, "size": {"px": 0}})
+with open(path + ".tmp", "w") as f:
+    f.write(json.dumps(root, indent=2, ensure_ascii=False) + "\n")
+os.replace(path + ".tmp", path)
+EOF
+  case $rc in
+    0) msg "Added 0px blocks to layouts/my-main.json" ;;
+    1) msg "Unchanged: layouts/my-main.json" ;;
+    *) msg "FAILED: add 0px blocks to layouts/my-main.json"; exit 1 ;;
+  esac
+fi
+
 # --- Mods -------------------------------------------------------------------
 
 if [[ -d $src/mods ]]; then
@@ -103,6 +137,39 @@ else:
   fi
 fi
 
+# --- Fetched mods -------------------------------------------------------------
+
+# Mods without a license to copy into this repo: fetched at a pinned commit and
+# checked against their sha256. Format: mod repo commit path-in-repo file sha256.
+fetched="$src/fetched-mods.tsv"
+fetched_names=" "
+if [[ -f $fetched ]]; then
+  while IFS=$'\t' read -r name repo commit path file sum; do
+    [[ -z $name || $name == \#* ]] && continue
+    [[ $fetched_names == *" $name "* ]] || fetched_names+="$name "
+    target="$dst/mods/$name/$file"
+    if [[ -f $target ]] && [[ $(shasum -a 256 "$target" | cut -d' ' -f1) == "$sum" ]]; then
+      continue
+    fi
+    tmp=$(mktemp)
+    if ! curl -fsSL "https://raw.githubusercontent.com/$repo/$commit/$path/$file" -o "$tmp"; then
+      rm -f "$tmp"
+      msg "FAILED: fetch mods/$name/$file from $repo"
+      exit 1
+    fi
+    if [[ $(shasum -a 256 "$tmp" | cut -d' ' -f1) != "$sum" ]]; then
+      rm -f "$tmp"
+      msg "FAILED: sha256 mismatch for mods/$name/$file from $repo"
+      exit 1
+    fi
+    [[ -f $target ]] && back_up "$target"
+    mkdir -p "$(dirname "$target")"
+    mv "$tmp" "$target"
+    chmod 644 "$target"
+    msg "Fetched: mods/$name/$file ($repo@${commit:0:7})"
+  done <"$fetched"
+fi
+
 # --- Check -------------------------------------------------------------------
 
 errors=0
@@ -119,6 +186,12 @@ if command -v herdr-app >/dev/null 2>&1; then
       fi
     done
   fi
+  for name in $fetched_names; do
+    if ! herdr-app check "$dst/mods/$name" 2>&1; then
+      msg "FAILED: herdr-app check mods/$name"
+      errors=$((errors + 1))
+    fi
+  done
 else
   msg "herdr-app not found, skipping checks"
 fi

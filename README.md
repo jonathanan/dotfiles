@@ -30,6 +30,11 @@ herdr (TUI): `bin/herdr-config-sync` writes `~/.config/herdr/config.toml` from
 herdr-app (desktop): `bin/herdr-app-sync` copies custom mods from `herdr-app/mods/`
 into `~/.config/herdr-app/mods/` and merges key bindings from `herdr-app/keys.json`
 into the live `~/.config/herdr-app/keys.json`. Existing bindings are never removed.
+Mods with no license to copy here are listed in `herdr-app/fetched-mods.tsv`: the
+script fetches them at a pinned commit and checks each file's sha256. Before copying any
+mod, it adds the 0px `desktop-notifications` and `helper-alerts` blocks to the `my-main`
+layout, if that layout exists. `helper-alerts` posts a macOS notification when a sub-agent
+is blocked, which `desktop-notifications` skips.
 Backups go to `~/.local/state/herdr-app-aside/`.
 
 Agent instructions: `agents/AGENTS.md` holds shared rules. Put local rules in
